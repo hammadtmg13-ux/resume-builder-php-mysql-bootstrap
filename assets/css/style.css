@@ -1,0 +1,436 @@
+/* ResumeCraft - Resume Builder styles */
+
+:root {
+    --rc-blue: #2563eb;
+    --rc-green: #059669;
+    --rc-purple: #7c3aed;
+    --rc-orange: #ea580c;
+}
+
+body {
+    background: #f4f6fb;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.rc-navbar {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+}
+
+.rc-btn {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.rc-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.resume-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resume-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.template-option {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.template-option.active {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.template-mini {
+    display: block;
+    height: 56px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.template-mini::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 40%;
+    height: 8px;
+    border-radius: 4px;
+    background: #2563eb;
+}
+
+.template-mini::after {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 10px;
+    right: 10px;
+    height: 5px;
+    border-radius: 3px;
+    background: #cbd5e1;
+    box-shadow: 0 10px 0 #e2e8f0, 0 20px 0 #e2e8f0;
+}
+
+.template-mini.tpl-classic::before {
+    left: 25%;
+    right: 25%;
+    background: #334155;
+}
+
+.template-mini.tpl-minimal::before {
+    background: #94a3b8;
+}
+
+.color-swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.color-swatch.active {
+    border-color: #1e293b;
+    box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.15);
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 5px 6px 5px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.skill-level {
+    background: #2563eb;
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+}
+
+.skill-remove {
+    border: none;
+    background: transparent;
+    color: #1e40af;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.skill-remove:hover {
+    color: #dc2626;
+}
+
+.template-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.template-preview {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.template-summary {
+    font-size: 0.8rem;
+    color: #475569;
+    margin-bottom: 0;
+}
+
+/* Resume sheet shared by the builder live preview, the template gallery and the print page */
+.resume-sheet {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    font-size: 0.92rem;
+    color: #1e293b;
+    --accent: #2563eb;
+}
+
+.resume-sheet[data-color="green"] { --accent: #059669; }
+.resume-sheet[data-color="purple"] { --accent: #7c3aed; }
+.resume-sheet[data-color="orange"] { --accent: #ea580c; }
+
+.resume-header {
+    padding: 22px 26px;
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.resume-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    color: #0f172a;
+}
+
+.resume-title {
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.resume-contact {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.resume-body {
+    padding: 20px 26px 26px;
+}
+
+.resume-section {
+    margin-bottom: 18px;
+}
+
+.resume-section-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+}
+
+.resume-section p {
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.resume-entry {
+    margin-bottom: 10px;
+}
+
+.resume-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.resume-skill {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.resume-skill-bar {
+    margin-bottom: 8px;
+}
+
+.resume-skill-bar .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.resume-skill-bar .bar-track {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.resume-skill-bar .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.resume-projects {
+    padding-left: 18px;
+    margin-bottom: 0;
+    color: #334155;
+}
+
+.resume-projects li {
+    margin-bottom: 3px;
+}
+
+/* Modern template: colored sidebar header and skill bars */
+.tpl-modern .resume-header {
+    background: var(--accent);
+    border-bottom: none;
+    color: #fff;
+}
+
+.tpl-modern .resume-name,
+.tpl-modern .resume-title,
+.tpl-modern .resume-contact {
+    color: #fff;
+}
+
+.tpl-modern .resume-title {
+    opacity: 0.9;
+}
+
+/* Classic template: centered header, serif headings */
+.tpl-classic .resume-header {
+    display: block;
+    text-align: center;
+    border-bottom: 2px solid #334155;
+}
+
+.tpl-classic .resume-contact {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.tpl-classic .resume-name {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.tpl-classic .resume-section-title {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    color: #334155;
+}
+
+/* Minimal template: airy spacing, thin rules, no color blocks */
+.tpl-minimal .resume-header {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tpl-minimal .resume-name {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.tpl-minimal .resume-section-title {
+    color: #64748b;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+}
+
+.tpl-minimal .resume-body {
+    padding: 26px 30px 30px;
+}
+
+/* Print page */
+.print-sheet {
+    max-width: 820px;
+    margin: 0 auto 40px;
+}
+
+.preview-page {
+    background: #e8ecf3;
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .no-print,
+    .rc-navbar,
+    footer {
+        display: none !important;
+    }
+
+    .resume-sheet {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        font-size: 11pt;
+    }
+
+    .print-sheet {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .resume-section {
+        break-inside: avoid;
+    }
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+}
